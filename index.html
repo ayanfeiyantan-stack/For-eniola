@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday, Beautiful! 🎂✨</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons for visual flair -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            roseSoft: '#FFF5F6',
+            roseMedium: '#FFB3C1',
+            roseDeep: '#FF4D6D',
+            goldSoft: '#F3E5AB',
+            goldAccent: '#D4AF37',
+            darkPlum: '#2B1216',
+          },
+          fontFamily: {
+            outfit: ['Outfit', 'sans-serif'],
+            playfair: ['Playfair Display', 'serif'],
+            cursive: ['Dancing Script', 'cursive'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Premium Scrolling Smoothness */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Custom Floating animations */
+    @keyframes float-gentle {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-15px) rotate(3deg); }
+    }
+    
+    @keyframes float-slow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-25px) rotate(-3deg); }
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { opacity: 0.6; transform: scale(1); }
+      50% { opacity: 0.9; transform: scale(1.05); }
+    }
+
+    .animate-float-gentle {
+      animation: float-gentle 6s ease-in-out infinite;
+    }
+
+    .animate-float-slow {
+      animation: float-slow 9s ease-in-out infinite;
+    }
+
+    .animate-pulse-glow {
+      animation: pulse-glow 4s ease-in-out infinite;
+    }
+
+    /* Interactive click-burst active heart styles */
+    .burst-heart {
+      position: absolute;
+      pointer-events: none;
+      animation: rise-and-fade 1.5s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+      z-index: 100;
+    }
+
+    @keyframes rise-and-fade {
+      0% {
+        transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(-50%, -180px) scale(1.2) rotate(var(--rot));
+        opacity: 0;
+      }
+    }
+
+    /* Envelope opening effect styles */
+    .envelope-shadow {
+      box-shadow: 0 20px 40px rgba(255, 77, 109, 0.12);
+    }
+    
+    /* Elegant Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF5F6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #FFB3C1;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #FF4D6D;
+    }
+  </style>
+</head>
+<body class="bg-roseSoft text-darkPlum font-outfit overflow-x-hidden relative min-h-screen selection:bg-roseMedium selection:text-white">
+
+  <!-- Interactive Background Particle Container -->
+  <div id="hearts-container" class="absolute inset-0 overflow-hidden pointer-events-none z-0"></div>
+
+  <!-- Music Sound Bar Notice on Top -->
+  <div class="bg-gradient-to-r from-roseDeep to-[#FF758F] text-white py-2 px-4 text-center text-xs font-semibold tracking-wide uppercase z-50 relative shadow-sm">
+    💡 Turn on your volume & check out our special track below! 🎵
+  </div>
+
+  <!-- Hero Section -->
+  <header class="min-h-screen flex flex-col justify-center items-center text-center px-6 relative overflow-hidden bg-gradient-to-b from-[#FFF0F2] via-roseSoft to-white">
+    <!-- Beautiful Animated Soft Orbs -->
+    <div class="absolute top-1/4 left-1/12 w-64 h-64 bg-[#FFE5EC] rounded-full filter blur-3xl opacity-70 animate-pulse-glow z-0"></div>
+    <div class="absolute bottom-1/4 right-1/12 w-80 h-80 bg-[#FFD3E1] rounded-full filter blur-3xl opacity-60 animate-pulse-glow z-0" style="animation-delay: 2s;"></div>
+
+    <!-- Glowing Heart Icon in center -->
+    <div class="relative z-10 mb-8 animate-float-gentle">
+      <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-lg border border-pink-100">
+        <i class="fa-solid fa-heart text-roseDeep text-3xl animate-pulse"></i>
+      </div>
+      <!-- Tiny decorative bubbles around it -->
+      <span class="absolute -top-1 -right-1 text-2xl">✨</span>
+      <span class="absolute -bottom-1 -left-1 text-2xl">💖</span>
+    </div>
+
+    <!-- Main Title -->
+    <div class="z-10 max-w-3xl">
+      <h1 class="font-playfair text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-darkPlum leading-tight mb-6">
+        HAPPY BIRTHDAY <br>
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-roseDeep to-[#FF758F] relative">
+          BEAUTIFUL 🎂🎉
+        </span>
+      </h1>
+      
+      <p class="font-cursive text-3xl md:text-4xl text-roseDeep mb-12">
+        To Eniola, the queen of today.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+        <!-- Scroll CTA Button -->
+        <a href="#letter-section" class="inline-flex items-center gap-2 bg-roseDeep text-white px-8 py-4 rounded-full font-medium transition-all duration-300 hover:bg-[#E03A5A] hover:scale-105 active:scale-95 shadow-lg shadow-pink-200 hover:shadow-pink-300">
+          Open Your Letter
+          <i class="fa-solid fa-envelope-open"></i>
+        </a>
+        
+        <!-- Quick Spotify Jump -->
+        <a href="#spotify" class="inline-flex items-center gap-2 bg-white text-roseDeep border-2 border-roseMedium px-6 py-4 rounded-full font-medium transition-all duration-300 hover:bg-roseSoft hover:scale-105">
+          Listen to Our Song <i class="fa-solid fa-music"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Animated mouse scroll symbol -->
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-roseMedium">
+      <span class="text-xs uppercase tracking-widest font-semibold font-outfit">Scroll down</span>
+      <i class="fa-solid fa-angles-down animate-bounce"></i>
+    </div>
+  </header>
+
+  <!-- Special Spotify Soundtrack Integration -->
+  <section id="spotify" class="py-16 px-6 bg-white relative z-10 border-t border-b border-pink-50">
+    <div class="max-w-xl mx-auto text-center">
+      <span class="text-roseDeep bg-pink-100 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider mb-4 inline-block">Our Soundtrack 🌸</span>
+      <h2 class="font-playfair text-3xl font-bold mb-4 text-darkPlum">Press play before reading</h2>
+      <p class="text-sm text-gray-500 mb-8 max-w-sm mx-auto">
+        I prepared this track specifically for you. Play it in the background to set the mood! 💖
+      </p>
+
+      <!-- Glassmorphism Container for Spotify Track Widget -->
+      <div class="bg-gradient-to-tr from-[#FFF0F2] to-white p-4 rounded-3xl border border-pink-100 shadow-xl overflow-hidden transform hover:scale-[1.02] transition-transform duration-300">
+        <iframe 
+          style="border-radius:18px" 
+          src="https://open.spotify.com/embed/track/5XeFesFbtLpXzIVDNQP22n?utm_source=generator&theme=0" 
+          width="100%" 
+          height="152" 
+          frameBorder="0" 
+          allowfullscreen="" 
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+          loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Envelope Letter Section -->
+  <section id="letter-section" class="py-24 px-6 bg-roseSoft relative z-10">
+    <div class="max-w-2xl mx-auto">
+      
+      <!-- Interactive Reveal Instruction -->
+      <div class="text-center mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#C8968E]">My love letter to you</span>
+        <div class="w-16 h-1 bg-roseDeep mx-auto mt-2 rounded-full"></div>
+      </div>
+
+      <!-- Main Envelope Letter container -->
+      <div class="bg-[#FFFDFD] border border-pink-100 rounded-3xl p-8 md:p-14 envelope-shadow relative transform hover:shadow-2xl transition-all duration-300">
+        
+        <!-- Elegant Top-Right Flower Sticker -->
+        <div class="absolute -top-5 -right-5 w-16 h-16 bg-white border border-pink-100 rounded-full flex items-center justify-center text-3xl shadow-md rotate-12 z-20">
+          🌹
+        </div>
+
+        <article class="space-y-6 md:space-y-8">
+          <!-- Letter Salutation Header -->
+          <div class="border-b border-pink-100 pb-6 mb-4">
+            <h3 class="font-playfair text-2xl md:text-3xl font-bold text-darkPlum">
+              To the most beautiful girl in the world, <br>
+              <span class="text-roseDeep font-cursive text-3xl md:text-4xl">Eniola ❤️✨</span>
+            </h3>
+          </div>
+
+          <!-- Main Letter Text Body -->
+          <div class="font-playfair text-lg md:text-xl text-[#422C30] leading-relaxed font-light space-y-6">
+            <p>
+              Happy Birthday, Eni baby! 🎂🥳🌹
+            </p>
+            <p>
+              Getting to know you these past few months has been the absolute best thing to happen to me all year 🥹💖. You are so special to me, and I’m incredibly grateful for every single moment we spend together 🥰💫.
+            </p>
+            <p>
+              I wish you the happiest of birthdays today! 🎉 May this new year of your life be filled with endless laughter, pure joy, and fulfilled wishes 🌟✨. 
+            </p>
+            <p class="italic text-roseDeep font-normal border-l-4 border-roseMedium pl-4 my-8 bg-roseSoft/40 py-2 rounded-r-lg">
+              "Cheers to a beautiful new age and to many, many more birthdays celebrated together! 🥂💞"
+            </p>
+            <p>
+              Have fun today, my favorite! I love you dear ❤️
+            </p>
+          </div>
+
+          <!-- Handwritten Signoff -->
+          <div class="pt-8 border-t border-pink-100 flex justify-end items-center">
+            <div class="text-right">
+              <span class="font-outfit text-xs uppercase tracking-widest text-roseMedium">Forever Yours,</span>
+              <p class="font-cursive text-3xl text-roseDeep mt-1">Your Favorite Person</p>
+            </div>
+          </div>
+
+        </article>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Interactive 3D Feature Grid (Why she is special) -->
+  <section class="py-20 px-6 bg-white relative z-10">
+    <div class="max-w-4xl mx-auto text-center">
+      <span class="text-xs font-bold uppercase tracking-widest text-roseDeep">Birthday Tidbits</span>
+      <h2 class="font-playfair text-3xl md:text-4xl font-bold text-[#2B1216] mt-2 mb-12">The Eniola Blueprint 👑</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- 3D Card 1 -->
+        <div class="bg-[#FFFDFB] p-8 rounded-2xl border border-pink-50 shadow-md hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group">
+          <div class="w-14 h-14 rounded-full bg-roseSoft flex items-center justify-center text-roseDeep text-2xl mb-6 mx-auto group-hover:scale-110 transition-transform duration-300">
+            ✨
+          </div>
+          <h3 class="font-playfair font-bold text-lg mb-3">Infinite Radiance</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">The effortless way you brighten up my everyday. Literally carrying the prettiest vibe in the room.</p>
+        </div>
+        
+        <!-- 3D Card 2 -->
+        <div class="bg-[#FFFDFB] p-8 rounded-2xl border border-pink-50 shadow-md hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group">
+          <div class="w-14 h-14 rounded-full bg-roseSoft flex items-center justify-center text-roseDeep text-2xl mb-6 mx-auto group-hover:scale-110 transition-transform duration-300">
+            🥰
+          </div>
+          <h3 class="font-playfair font-bold text-lg mb-3">My Safe Haven</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">Getting to talk to you or be in your presence is my daily reset. No matter how busy or wild life gets.</p>
+        </div>
+        
+        <!-- 3D Card 3 -->
+        <div class="bg-[#FFFDFB] p-8 rounded-2xl border border-pink-50 shadow-md hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group">
+          <div class="w-14 h-14 rounded-full bg-roseSoft flex items-center justify-center text-roseDeep text-2xl mb-6 mx-auto group-hover:scale-110 transition-transform duration-300">
+            📈
+          </div>
+          <h3 class="font-playfair font-bold text-lg mb-3">Favorite Addition</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">Without contest, the best addition to my entire year. Grateful is a massive understatement!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- One Last Thing (The Proposal Segment) -->
+  <section id="last-thing" class="py-24 px-6 bg-gradient-to-b from-white via-roseSoft to-[#FFF0F2] relative z-10 border-t border-pink-100">
+    <div class="max-w-2xl mx-auto">
+      
+      <!-- Subheading custom themed separator to match request with stylish element layout -->
+      <div class="text-center mb-12">
+        <div class="flex items-center justify-center gap-2 mb-2">
+          <div class="h-[1px] bg-roseDeep flex-grow max-w-[60px]"></div>
+          <span class="text-roseDeep text-lg font-bold uppercase tracking-widest font-outfit">✨ ONE LAST THING... ✨</span>
+          <div class="h-[1px] bg-roseDeep flex-grow max-w-[60px]"></div>
+        </div>
+        <p class="text-sm text-roseMedium italic font-cursive text-xl">I've been holding on to this secret wish...</p>
+      </div>
+
+      <!-- Proposal Box Card with 3D shadow and pink border gradient -->
+      <div class="bg-white rounded-3xl border border-pink-100 p-8 md:p-12 shadow-2xl relative overflow-hidden transform hover:scale-[1.01] transition-transform duration-300">
+        
+        <!-- Subtle pulsing gold overlay bubble behind -->
+        <div class="absolute top-0 right-0 w-36 h-36 bg-roseSoft rounded-full filter blur-xl opacity-80 z-0"></div>
+
+        <div class="relative z-10 space-y-6">
+          <p class="text-lg md:text-xl leading-relaxed text-[#5E4A4E] text-center">
+            Before you close this page and go enjoy the rest of your birthday cake, I have one final wish of my own to make. 💫
+          </p>
+
+          <div class="py-6 text-center">
+            <h4 class="font-playfair text-2xl md:text-3xl font-bold text-darkPlum">
+              I’m completely falling for you, Eniola. <br>
+              <span class="text-roseDeep block mt-3 font-cursive text-4xl animate-pulse">Will you be my girlfriend? 🥹💖</span>
+            </h4>
+          </div>
+
+          <p class="text-sm text-gray-500 bg-roseSoft p-4 rounded-xl text-center border border-pink-50 leading-relaxed">
+            Don't reply here! Close this website, open our chat, and send me your answer:
+          </p>
+
+          <!-- The Beautiful Interaction Cards representing choices -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+            
+            <!-- YES Choice Visual Card -->
+            <div class="bg-[#FFF9FA] border-2 border-dashed border-roseMedium rounded-2xl p-6 text-center hover:bg-roseDeep hover:text-white hover:border-transparent transition-all duration-300 transform hover:scale-105 group cursor-default">
+              <span class="text-3xl block mb-2 group-hover:animate-bounce">📱 "YES"</span>
+              <p class="text-xs font-semibold tracking-wide uppercase opacity-70 mb-1">Send to my DMs</p>
+              <p class="text-sm text-gray-500 group-hover:text-pink-100">If you're ready for the full adventure.</p>
+            </div>
+
+            <!-- WAIT Choice Visual Card -->
+            <div class="bg-white border-2 border-dashed border-gray-100 rounded-2xl p-6 text-center hover:bg-gray-100 transition-all duration-300 transform hover:scale-105 group cursor-default">
+              <span class="text-3xl block mb-2 group-hover:animate-bounce">📱 "WAIT"</span>
+              <p class="text-xs font-semibold tracking-wide uppercase text-gray-400 mb-1">Send to my DMs</p>
+              <p class="text-sm text-gray-500">If you need me to pull the brakes for a bit while you catch your breath.</p>
+            </div>
+
+          </div>
+
+          <!-- Bottom direct DM indicator -->
+          <div class="text-center pt-8 flex flex-col items-center gap-2">
+            <span class="text-sm font-semibold tracking-widest uppercase text-[#C8968E]">I'm waiting in your DMs. 👀👇</span>
+            <div class="w-10 h-10 rounded-full bg-roseDeep text-white flex items-center justify-center animate-bounce shadow-md">
+              <i class="fa-solid fa-arrow-down"></i>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Sweet Interactive Photo/Text Footer -->
+  <footer class="py-16 text-center bg-[#FFFDFD] relative z-10 border-t border-pink-50">
+    <p class="font-cursive text-2xl text-roseDeep mb-2">Happiest Birthday once again, Eni baby! 🎂💖</p>
+    <p class="text-xs tracking-widest uppercase text-gray-400">Made with absolute devotion for you • 2026</p>
+  </footer>
+
+  <!-- Floating Heart Burster Logic (Click to pop heart sparklers!) -->
+  <script>
+    // Generates rising decorative hearts on click
+    document.addEventListener('click', (e) => {
+      // Avoid generating hearts directly over the iframe to prevent layout issues
+      if (e.target.tagName.toLowerCase() === 'iframe') return;
+
+      const heartsContainer = document.getElementById('hearts-container');
+      const burstSize = 6; // number of hearts per click
+
+      for (let i = 0; i < burstSize; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('burst-heart');
+        
+        // Randomly pick a heart symbol or sparkles
+        const elements = ['❤️', '💖', '✨', '🌸', '💝'];
+        heart.innerText = elements[Math.floor(Math.random() * elements.length)];
+        
+        // Target positioning based on user tap/click coordinates
+        heart.style.left = `${e.clientX + window.scrollX}px`;
+        heart.style.top = `${e.clientY + window.scrollY}px`;
+        
+        // Randomize physics angles and directions
+        const angle = Math.random() * 360;
+        const speed = Math.random() * 100 + 50;
+        const rotate = Math.random() * 80 - 40;
+        
+        heart.style.setProperty('--rot', `${rotate}deg`);
+        heart.style.fontSize = `${Math.random() * 14 + 14}px`;
+        
+        heartsContainer.appendChild(heart);
+
+        // Delete elements immediately after animation completes to keep memory light
+        setTimeout(() => {
+          heart.remove();
+        }, 1500);
+      }
+    });
+
+    // Auto generate soft background ambient bubbles floating upwards
+    setInterval(() => {
+      const container = document.getElementById('hearts-container');
+      const ambientHeart = document.createElement('div');
+      ambientHeart.innerText = ['❤️', '💖', '🌸'][Math.floor(Math.random() * 3)];
+      ambientHeart.style.position = 'absolute';
+      ambientHeart.style.bottom = '-50px';
+      ambientHeart.style.left = `${Math.random() * 100}%`;
+      ambientHeart.style.fontSize = `${Math.random() * 16 + 10}px`;
+      ambientHeart.style.opacity = Math.random() * 0.4 + 0.2;
+      ambientHeart.style.transition = 'transform 10s linear, opacity 10s';
+      ambientHeart.style.pointerEvents = 'none';
+      
+      container.appendChild(ambientHeart);
+
+      // Trigger gradual ascension using simple micro-timeouts
+      setTimeout(() => {
+        ambientHeart.style.transform = `translateY(-${window.innerHeight + 100}px) rotate(${Math.random() * 100 - 50}deg)`;
+        ambientHeart.style.opacity = '0';
+      }, 50);
